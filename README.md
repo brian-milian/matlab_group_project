@@ -5,7 +5,15 @@ In this project, a team of four students (Brian, Luis, Manuel, and Salvador) inv
 ## How to run the MATLAB source files?
 Create a new MATLAB script. Copy and paste "manuelcode.m" text into your new MATLAB script. Save and name your new MATLAB script. Then click "Run" button on your console. Awesome, you have now successfully run Manuel's source file and have successfully accessed the "outages.csv" data located in MATLAB itself. You should also see a bar graph displaying the restoration times for all of the electrical outage cases from "outages.csv".
 
+<div align="center">
+  <img src="images/longest_restoration_times.png" width="800px" />
+</div>
+
 Now add "data (3).csv" and "data (4).csv" to the same folder you have Manuel's code running. Now, create a new MATLAB script. Copy and paste "luiscode.m" text into your new MATLAB script. Save and name your new MATLAB script. Then click "Run" button on your console. Awesome, you have now successfully run Luis' source file and have successfully accessed "data (3).csv" and "data (4).csv" located in your current folder. You should also see a bar graph displaying the electrical outage cases that affected the most customers from "data (3).csv" and "data (4).csv".
+
+<div align="center">
+  <img src="images/causes_with_most_affect.png" width="800px" />
+</div>
 
 If you wish to learn more about our project, keep reading below.
 
