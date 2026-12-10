@@ -4,4 +4,3 @@ In this project, a team of four students (Brian, Luis, Manuel, and Salvador) inv
 
 ## Project Presentation Slides
 https://canva.link/rojudq8ysbim99b
-
