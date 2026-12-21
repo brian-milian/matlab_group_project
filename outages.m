@@ -27,7 +27,7 @@ plotRanking(Frequency.EventType, Frequency.GroupCount, ...
     'Number of distinct county outage episodes');
 
 
-% Question 2: Which event type affects to most number of persons?
+%% Question 2: Which event type affects to most number of persons?
 
 % Check that the customers count is valid, non-negative number.
 % Exclude NaN, infinity, and negative values.
@@ -57,6 +57,50 @@ fprintf('Highest average peak: %s (%.2f customers per episode; n = %d)\n', ...
 plotRanking(Impact.EventType, Impact.mean_max_customers, ...
     'California customer impact (top 10 event types)', ...
     'Mean peak customers affected per county outage episode');
+
+%% Question 3: Which event takes the longest to restore, regardless of the number of persons affected?
+
+% Group eligible outages by event type.
+% Calculate the mean and median restoration duration for each event type.
+% The duration column is already measured in hours.
+Summary = groupsummary(T, 'EventType', {'mean', 'median'}, 'duration');
+
+% Sort from the longest mean restoration duration to the shortest.
+Average = sortrows(Summary, 'mean_duration', 'descend');
+
+% Display the ranked table in the Command Window.
+disp('Mean restoration duration (hours) by event type');
+disp(Average);
+
+% Row 1 contains the event type with the longest mean restoration duration.
+% GroupCount represents the number of eligible outages in that group.
+fprintf('Longest mean: %s (%.2f hours; n = %d) \n\n', ...
+    char(Average.EventType(1)), Average.mean_duration(1), ...
+    Average.GroupCount(1));
+
+% Generate a horizontal bar graph showing mean restoration durations.
+plotRanking(Average.EventType, Average.mean_duration, ...
+    'California mean restoration duration (top 10 event types)', ...
+    'Mean outage duration (hours)');
+
+% Sort from the longest median restoration duration to the shortest.
+% The median represents the middle value and is less affected by
+% unusually long or short outage durations.
+Typical = sortrows(Summary, 'median_duration', 'descend');
+
+% Display the ranked table in the Command Window.
+disp('Median restoration duration (hours) by event type');
+disp(Typical);
+
+% Row 1 contains the event type with the longest median restoration duration.
+fprintf('Longest median: %s (%.2f hours; n = %d) \n', ...
+    char(Typical.EventType(1)), Typical.median_duration(1), ...
+    Typical.GroupCount(1));
+
+% Generate a horizontal bar graph showing the median restoration durations.
+plotRanking(Typical.EventType, Typical.median_duration, ...
+    'California median restoration duration (top 10 event types)', ...
+    'Median outage duration (hours)');
 
 %% Functions
 % Function 1: Import, filter, and clean the outage data.
