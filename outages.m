@@ -26,6 +26,38 @@ plotRanking(Frequency.EventType, Frequency.GroupCount, ...
     'California outage frequency (top 10 event types)', ...
     'Number of distinct county outage episodes');
 
+
+% Question 2: Which event type affects to most number of persons?
+
+% Check that the customers count is valid, non-negative number.
+% Exclude NaN, infinity, and negative values.
+validImpact = ~isnan(T.max_customers) & ~isinf(T.max_customers) ...
+    & T.max_customers >= 0;
+
+% Group eligibile outages by event type.
+% Calculate th mean and median peak customer count for each event type.
+Impact = groupsummary(T(validImpact, :), 'EventType', ...
+    {'mean', 'median'}, 'max_customers');
+% Sort from the highest average peak customer count to the lowest.
+Impact = sortrows(Impact, 'mean_max_customers', 'descend');
+
+% Display the ranked table in the Command Window.
+disp('Q2: Average peak customers affected per county outage episode');
+disp(Impact);
+
+% Row 1 contains the event type with the highest average peak impact.
+% %.2f displays a decimal number rounded to two decimal places.
+% GroupCount is the number of eligible outage episodes in that group.
+fprintf('Highest average peak: %s (%.2f customers per episode; n = %d)\n', ...
+    char(Impact.EventType(1)), Impact.mean_max_customers(1), ...
+    Impact.GroupCount(1));
+
+% Send the event types and average peak customer counts to the
+% plotting funciton to create a horizontal bar graph.
+plotRanking(Impact.EventType, Impact.mean_max_customers, ...
+    'California customer impact (top 10 event types)', ...
+    'Mean peak customers affected per county outage episode');
+
 %% Functions
 % Function 1: Import, filter, and clean the outage data.
 function T = loadCaliforniaOutages()
