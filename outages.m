@@ -12,7 +12,7 @@ Frequency = groupsummary(T, 'EventType');
 Frequency = sortrows(Frequency, 'GroupCount', 'descend');
 
 % Display the ranked table in the Command Window.
-disp('Q1: Number of Calofornia county outage episodes by event type');
+disp('Q1: Number of California county outage episodes by event type');
 disp(Frequency);
 
 % Since the table is sorted, row 1 contains the most frequent event type.
